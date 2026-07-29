@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-paper text-ink dark:bg-ink dark:text-paper font-body antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-signal/30;
+  }
+  *:focus-visible {
+    outline: 2px solid theme('colors.signal');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .tally-dot {
+    @apply inline-block h-2 w-2 rounded-full bg-signal animate-tally;
+  }
+  .chip-mono {
+    @apply font-mono text-xs tracking-tight;
+  }
+  .card-surface {
+    @apply bg-white dark:bg-panel border border-border-light dark:border-border rounded-xl;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
